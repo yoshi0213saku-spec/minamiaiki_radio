@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>南相木村ラジオ</title>
+<title>南相木村AIラジオ</title>
 <meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="南相木村ラジオ">
+<meta property="og:title" content="南相木村AIラジオ">
 <meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
 <meta property="og:url" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/">
 <meta property="og:image" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/images/ogp.png">
@@ -66,7 +66,7 @@ p{margin:0 0 14px}
 </head>
 <body>
 <header>
-<div class="t"><p>山と水と街道の村から</p><h1>南相木村ラジオ</h1><p class="by">作　中島義健</p></div>
+<div class="t"><p>山と水と街道の村から</p><h1>南相木村AIラジオ</h1><p class="by">作　中島義健</p></div>
 <div class="hills" aria-hidden="true">
 <svg viewBox="0 0 800 150" preserveAspectRatio="none"><path d="M0 95L90 55 150 78 250 18 330 70 400 40 480 84 590 30 680 76 800 48V150H0Z" fill="#2f655e"/><path d="M0 118L110 86 210 112 320 72 430 112 540 82 650 112 800 80V150H0Z" fill="#285850"/></svg>
 <svg class="ant" viewBox="0 0 44 44"><g fill="none" stroke="#dfe9e4" stroke-width="2.5" stroke-linecap="round"><path d="M6 26A12 12 0 0 1 18 38M6 14A24 24 0 0 1 30 38M6 2A36 36 0 0 1 42 38"/></g><circle cx="6" cy="38" r="5" fill="#d1452b"/></svg>
@@ -123,7 +123,7 @@ $('back').onclick=()=>go(-10);$('fwd').onclick=()=>go(30);
 $('seek').oninput=e=>{if(a.duration){a.currentTime=e.target.value/1000*a.duration;draw()}};
 $('rate').onchange=e=>{a.playbackRate=+e.target.value};
 $('timer').onchange=e=>{clearTimeout(sleep);const n=+e.target.value;$('msg').textContent=n?n+'分後に止まります':'';if(n)sleep=setTimeout(()=>{a.pause();$('timer').value='0';$('msg').textContent='タイマーで止めました'},n*6e4)};
-const ms='mediaSession' in navigator,meta=()=>{if(ms)navigator.mediaSession.metadata=new MediaMetadata({title:ep.t,artist:'南相木村ラジオ',artwork:[{src:'images/icon.png',sizes:'512x512',type:'image/png'}]})};
+const ms='mediaSession' in navigator,meta=()=>{if(ms)navigator.mediaSession.metadata=new MediaMetadata({title:ep.t,artist:'南相木村AIラジオ',artwork:[{src:'images/icon.png',sizes:'512x512',type:'image/png'}]})};
 const pick=n=>{if(ep===E[n])return;const on=!a.paused;if(a.currentTime>0&&!a.ended)save(a.currentTime);a.pause();ep=E[n];restored=false;last=0;$('msg').textContent='';$('ticks').innerHTML='';$('dur').textContent='--:--';a.src=ep.s;a.playbackRate=a.defaultPlaybackRate=+$('rate').value;draw();meta();if(on)a.play().catch(()=>{})};
 document.querySelectorAll('[name=ep]').forEach(x=>{x.checked=x.value==='0';x.onchange=()=>pick(+x.value)});
 meta();if(ms){for(const [k,h] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',()=>go(-10)],['seekforward',()=>go(30)]])try{navigator.mediaSession.setActionHandler(k,h)}catch(e){}}
