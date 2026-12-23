@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南相木村ラジオ</title>
+<meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="南相木村ラジオ">
+<meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
+<meta property="og:url" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/">
+<meta property="og:image" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/images/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4a45">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+:root{--pine:#1f4a45;--deep:#143430;--mist:#dfe9e4;--paper:#f5f8f5;--ink:#1c2b28;--needle:#d1452b;--lamp:#f6dfa0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 "Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+header{background:var(--pine);color:#fff;text-align:center;overflow:hidden}
+header .t{padding:36px 20px 0}
+header p{margin:0;font-size:17px;color:var(--mist)}
+h1{margin:4px 0 0;word-break:keep-all;font-size:clamp(28px,8.4vw,46px);line-height:1.3;font-weight:700}
+header svg{display:block;width:100%;height:150px;margin-top:8px}
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.radio{background:var(--deep);color:#fff;border-radius:18px;margin-top:-26px;position:relative;padding:20px 18px 22px}
+.dial{background:var(--lamp);color:#4a3a10;border-radius:8px;position:relative;height:84px;overflow:hidden}
+.dial:focus-within{outline:3px solid #fff;outline-offset:2px}
+#ticks{position:absolute;inset:0 16px}
+#ticks i{position:absolute;bottom:0;width:1px;height:16px;background:#8a7434}
+#ticks i.l{height:28px;width:2px;margin-left:-1px}
+#ticks b{position:absolute;bottom:32px;transform:translateX(-50%);font-size:14px;font-weight:600;line-height:1;white-space:nowrap}
+#needle{position:absolute;top:0;bottom:0;left:16px;width:3px;margin-left:-1.5px;background:var(--needle)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.time{display:flex;justify-content:space-between;font-size:16px;font-variant-numeric:tabular-nums;margin:8px 2px 12px}
+.keys{display:flex;justify-content:center;align-items:center;gap:20px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.skip{background:none;border:2px solid #7fa39c;border-radius:999px;min-width:84px;height:52px;font-size:16px;padding:0 10px}
+#play{width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:var(--deep);display:grid;place-items:center}
+#play svg{width:38px;height:38px}
+.opts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin-top:20px;font-size:16px}
+.opts label{white-space:nowrap}
+select{background:var(--pine);border:1px solid #7fa39c;border-radius:8px;height:44px;padding:0 8px;margin-left:6px}
+select option{color:#000;background:#fff}
+#msg{margin:14px 0 0;font-size:16px;text-align:center;color:var(--lamp)}
+#msg:empty{display:none}
+h2{font-size:23px;line-height:1.5;margin:40px 0 8px}
+p{margin:0 0 14px}
+.note{border-top:1px solid #c3d2cb;margin-top:36px;padding-top:16px;font-size:16px;color:#43564f}
+.pick{border:0;margin:0 0 18px;padding:0}
+.pick legend{padding:0;margin-bottom:8px;font-size:16px;color:var(--mist)}
+.pick label{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;align-items:center;border:2px solid #4d756e;border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer;line-height:1.5}
+.pick input{appearance:none;width:24px;height:24px;border:2px solid #7fa39c;border-radius:50%;margin:0}
+.pick b{font-size:19px;word-break:keep-all;overflow-wrap:anywhere}
+.pick small{grid-column:2;font-size:15px;color:var(--mist)}
+.pick label:has(:checked){background:var(--pine);border-color:var(--lamp)}
+.pick input:checked{border-color:var(--lamp);background:radial-gradient(circle,var(--lamp) 45%,transparent 50%)}
+.pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+<div class="t"><p>山と水と街道の村から</p><h1>南相木村ラジオ</h1></div>
+<svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 95L90 55 150 78 250 18 330 70 400 40 480 84 590 30 680 76 800 48V150H0Z" fill="#2f655e"/>
+<path d="M0 118L110 86 210 112 320 72 430 112 540 82 650 112 800 80V150H0Z" fill="#285850"/>
+<g fill="none" stroke="#dfe9e4" stroke-width="2.5" stroke-linecap="round"><path d="M250 6A12 12 0 0 1 262 18M250-6A24 24 0 0 1 274 18M250-18A36 36 0 0 1 286 18"/></g>
+<circle cx="250" cy="18" r="5" fill="#d1452b"/>
+</svg>
+</header>
+<main>
+<section class="radio" aria-label="ラジオの再生">
+<fieldset class="pick"><legend>番組をえらぶ</legend>
+<label><input type="radio" name="ep" value="0" checked><b>川と峠をめぐる、<wbr>南相木村の旅</b><small>約5分</small></label>
+<label><input type="radio" name="ep" value="1"><b>南相木村をAIラジオ番組で</b><small>約20分</small></label>
+</fieldset>
+<div class="dial"><div id="ticks"></div><div id="needle"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+<div class="time"><span id="cur">0:00</span><span id="dur">--:--</span></div>
+<div class="keys">
+<button class="skip" id="back">10秒戻る</button>
+<button id="play" aria-label="再生"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ic" d="M7 4v16l13-8z"/></svg></button>
+<button class="skip" id="fwd">30秒進む</button>
+</div>
+<div class="opts">
+<label>速さ<select id="rate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.25">少し速く</option><option value="1.5">速く</option></select></label>
+<label>☾ タイマー<select id="timer"><option value="0">なし</option><option value="10">10分</option><option value="20">20分</option><option value="30">30分</option></select></label>
+</div>
+<p id="msg" role="status"></p>
+</section>
+<audio id="a" preload="metadata" src="audio/kawa_to_touge.m4a"></audio>
+<h2>川と峠をめぐる、南相木村の旅</h2>
+<p>東西に細長い南相木村を、一本の川、南相木川が流れています。集落は川に沿って並び、まわりの山には、北相木へ、川上へ、上州へと越える道がありました。川と峠から、村の姿をたどります。</p>
+<h2>南相木村をAIラジオ番組で</h2>
+<p>南相木村の魅力を、約20分のラジオ番組でじっくりご紹介します。谷のいちばん奥、標高1,532mに、真っ白な石で覆われた南相木ダムがあります。白い石は石灰岩で、もとは遠い南の海のサンゴ礁だったといわれています。山の村に、なぜ海の石があるのでしょう。</p>
+<p>途中でやめても、同じスマホなら、番組ごとに続きから聞けます。</p>
+<p class="note">二つの番組の音声は、村についての資料をもとに、AI（Gemini Notebook）が作ったものです。読み方や内容に誤りが含まれることがあります。お出かけの前には、道路や施設の最新の情報をお確かめください。南相木ダムへの道は、12月上旬から4月中旬まで通行止めです。</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),a=$('a'),E=[{s:'audio/kawa_to_touge.m4a',t:'川と峠をめぐる、南相木村の旅',k:'minamiaiki_radio_kawa'},{s:'audio/radio.mp3',t:'南相木村をAIラジオ番組で',k:'minamiaiki_radio_pos'}];let ep=E[0];
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const save=v=>{try{localStorage.setItem(ep.k,v)}catch(e){}};
+let sleep=0,restored=false,last=0;
+function draw(){const d=a.duration||0,p=d?a.currentTime/d:0;$('needle').style.left='calc(16px + (100% - 32px)*'+p+')';$('seek').value=p*1000;$('cur').textContent=f(a.currentTime);$('seek').setAttribute('aria-valuetext',f(a.currentTime))}
+function ready(){const d=a.duration;if(!isFinite(d)||!d)return;$('dur').textContent=f(d);
+ const m=d/60,big=m<=6?1:m<=16?3:m<=30?5:10,sm=m<=16?.5:1;let h='';
+ for(let t=0;t<=m+1e-6;t+=sm){const l=t%big===0;h+='<i class="'+(l?'l':'')+'" style="left:'+t/m*100+'%"></i>';if(l&&t>0&&t/m<.95)h+='<b style="left:'+t/m*100+'%">'+t+'分</b>'}
+ $('ticks').innerHTML=h;
+ if(!restored){restored=true;let s=0;try{s=+localStorage.getItem(ep.k)||0}catch(e){}if(s>5&&s<d-10){a.currentTime=s;$('msg').textContent='前回の続き（'+f(s)+'）から聞けます'}}draw()}
+a.addEventListener('loadedmetadata',ready);if(a.readyState>0)ready();
+a.addEventListener('timeupdate',()=>{draw();if(restored&&Math.abs(a.currentTime-last)>3){last=a.currentTime;save(last)}});
+a.addEventListener('ended',()=>{save(0);$('msg').textContent='おわりです。お聞きいただき、ありがとうございました。'});
+const bad=()=>{$('msg').textContent='音声を読み込めませんでした。少し待って、もう一度ひらいてください。'};
+a.addEventListener('error',bad);if(a.error)bad();
+const st=()=>{$('ic').setAttribute('d',a.paused?'M7 4v16l13-8z':'M6 4h4v16H6zM14 4h4v16h-4z');$('play').setAttribute('aria-label',a.paused?'再生':'一時停止')};
+a.addEventListener('play',()=>{st();$('msg').textContent=''});a.addEventListener('pause',()=>{st();if(!a.ended&&a.currentTime>0&&restored)save(a.currentTime)});
+$('play').onclick=()=>a.paused?a.play().catch(()=>{if(a.error)bad()}):a.pause();
+const go=n=>{if(a.duration)a.currentTime=Math.max(0,Math.min(a.duration-.1,a.currentTime+n));draw()};
+$('back').onclick=()=>go(-10);$('fwd').onclick=()=>go(30);
+$('seek').oninput=e=>{if(a.duration){a.currentTime=e.target.value/1000*a.duration;draw()}};
+$('rate').onchange=e=>{a.playbackRate=+e.target.value};
+$('timer').onchange=e=>{clearTimeout(sleep);const n=+e.target.value;$('msg').textContent=n?n+'分後に止まります':'';if(n)sleep=setTimeout(()=>{a.pause();$('timer').value='0';$('msg').textContent='タイマーで止めました'},n*6e4)};
+const ms='mediaSession' in navigator,meta=()=>{if(ms)navigator.mediaSession.metadata=new MediaMetadata({title:ep.t,artist:'南相木村ラジオ',artwork:[{src:'images/icon.png',sizes:'512x512',type:'image/png'}]})};
+const pick=n=>{if(ep===E[n])return;const on=!a.paused;if(a.currentTime>0&&!a.ended)save(a.currentTime);a.pause();ep=E[n];restored=false;last=0;$('msg').textContent='';$('ticks').innerHTML='';$('dur').textContent='--:--';a.src=ep.s;a.playbackRate=a.defaultPlaybackRate=+$('rate').value;draw();meta();if(on)a.play().catch(()=>{})};
+document.querySelectorAll('[name=ep]').forEach(x=>{x.checked=x.value==='0';x.onchange=()=>pick(+x.value)});
+meta();if(ms){for(const [k,h] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',()=>go(-10)],['seekforward',()=>go(30)]])try{navigator.mediaSession.setActionHandler(k,h)}catch(e){}}
+</script>
+</body>
+</html>
