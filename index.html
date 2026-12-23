@@ -23,7 +23,10 @@ header{background:var(--pine);color:#fff;text-align:center;overflow:hidden}
 header .t{padding:36px 20px 0}
 header p{margin:0;font-size:17px;color:var(--mist)}
 h1{margin:4px 0 0;word-break:keep-all;font-size:clamp(28px,8.4vw,46px);line-height:1.3;font-weight:700}
-header svg{display:block;width:100%;height:150px;margin-top:8px}
+header .by{font-size:15px;margin-top:6px}
+.hills{position:relative;height:150px;margin-top:22px}
+.hills svg{display:block;width:100%;height:100%}
+.hills .ant{position:absolute;width:44px;height:44px;left:calc(31.25% - 6px);top:-20px}
 main{max-width:640px;margin:0 auto;padding:0 16px 48px}
 .radio{background:var(--deep);color:#fff;border-radius:18px;margin-top:-26px;position:relative;padding:20px 18px 22px}
 .dial{background:var(--lamp);color:#4a3a10;border-radius:8px;position:relative;height:84px;overflow:hidden}
@@ -63,13 +66,11 @@ p{margin:0 0 14px}
 </head>
 <body>
 <header>
-<div class="t"><p>山と水と街道の村から</p><h1>南相木村ラジオ</h1></div>
-<svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path d="M0 95L90 55 150 78 250 18 330 70 400 40 480 84 590 30 680 76 800 48V150H0Z" fill="#2f655e"/>
-<path d="M0 118L110 86 210 112 320 72 430 112 540 82 650 112 800 80V150H0Z" fill="#285850"/>
-<g fill="none" stroke="#dfe9e4" stroke-width="2.5" stroke-linecap="round"><path d="M250 6A12 12 0 0 1 262 18M250-6A24 24 0 0 1 274 18M250-18A36 36 0 0 1 286 18"/></g>
-<circle cx="250" cy="18" r="5" fill="#d1452b"/>
-</svg>
+<div class="t"><p>山と水と街道の村から</p><h1>南相木村ラジオ</h1><p class="by">作　中島義健</p></div>
+<div class="hills" aria-hidden="true">
+<svg viewBox="0 0 800 150" preserveAspectRatio="none"><path d="M0 95L90 55 150 78 250 18 330 70 400 40 480 84 590 30 680 76 800 48V150H0Z" fill="#2f655e"/><path d="M0 118L110 86 210 112 320 72 430 112 540 82 650 112 800 80V150H0Z" fill="#285850"/></svg>
+<svg class="ant" viewBox="0 0 44 44"><g fill="none" stroke="#dfe9e4" stroke-width="2.5" stroke-linecap="round"><path d="M6 26A12 12 0 0 1 18 38M6 14A24 24 0 0 1 30 38M6 2A36 36 0 0 1 42 38"/></g><circle cx="6" cy="38" r="5" fill="#d1452b"/></svg>
+</div>
 </header>
 <main>
 <section class="radio" aria-label="ラジオの再生">
