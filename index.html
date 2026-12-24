@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南相木村AIラジオ</title>
-<meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
+<meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」「標高1500mにそびえる3億年前のサンゴ礁」の三つの番組から選べます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="南相木村AIラジオ">
-<meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「川と峠をめぐる、南相木村の旅」「南相木村をAIラジオ番組で」の二つの番組から選べます。">
+<meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」「標高1500mにそびえる3億年前のサンゴ礁」の三つの番組から選べます。">
 <meta property="og:url" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/">
 <meta property="og:image" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -50,18 +50,19 @@ select{background:var(--pine);border:1px solid #7fa39c;border-radius:8px;height:
 select option{color:#000;background:#fff}
 #msg{margin:8px 0 0;line-height:1.5;font-size:16px;text-align:center;color:var(--lamp)}
 #msg:empty{display:none}
-h2{font-size:23px;line-height:1.5;margin:40px 0 8px}
+h2{word-break:keep-all;overflow-wrap:anywhere;font-size:23px;line-height:1.5;margin:40px 0 8px}
 p{margin:0 0 14px}
 .note{border-top:1px solid #c3d2cb;margin-top:36px;padding-top:16px;font-size:16px;color:#43564f}
 .pick{border:0;margin:0 0 12px;padding:0}
 .pick legend{padding:0;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--mist)}
-.pick label{display:grid;grid-template-columns:28px 1fr;gap:0 10px;align-items:center;border:2px solid #4d756e;border-radius:12px;padding:8px 12px;margin-bottom:8px;cursor:pointer;line-height:1.4}
+.pick label{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;align-items:center;border:2px solid #4d756e;border-radius:12px;padding:7px 10px;margin-bottom:6px;cursor:pointer;line-height:1.35}
 .pick input{appearance:none;width:24px;height:24px;border:2px solid #7fa39c;border-radius:50%;margin:0}
-.pick b{font-size:19px;word-break:keep-all;overflow-wrap:anywhere}
-.pick small{grid-column:2;font-size:15px;color:var(--mist)}
+.pick b{font-size:18px;word-break:keep-all;overflow-wrap:anywhere}
+.pick small{font-size:15px;white-space:nowrap;color:var(--mist)}
 .pick label:has(:checked){background:var(--pine);border-color:var(--lamp)}
 .pick input:checked{border-color:var(--lamp);background:radial-gradient(circle,var(--lamp) 45%,transparent 50%)}
 .pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+@media(max-width:400px){.pick b{font-size:16.5px}#play{width:66px;height:66px}.keys{gap:16px}}
 </style>
 </head>
 <body>
@@ -75,8 +76,9 @@ p{margin:0 0 14px}
 <main>
 <section class="radio" aria-label="ラジオの再生">
 <fieldset class="pick"><legend>番組をえらぶ</legend>
-<label><input type="radio" name="ep" value="0" checked><b>川と峠をめぐる、<wbr>南相木村の旅</b><small>約5分</small></label>
-<label><input type="radio" name="ep" value="1"><b>南相木村をAIラジオ番組で</b><small>約20分</small></label>
+<label><input type="radio" name="ep" value="0" checked><b>一本の川と<wbr>四方の峠</b><small>約5分</small></label>
+<label><input type="radio" name="ep" value="1"><b>一本の川が結ぶ、<wbr>南相木村の<wbr>歴史と絶景</b><small>約5分</small></label>
+<label><input type="radio" name="ep" value="2"><b>標高1500mに<wbr>そびえる<wbr>3億年前の<wbr>サンゴ礁</b><small>約19分</small></label>
 </fieldset>
 <div class="dial"><div id="ticks"></div><div id="needle"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
 <div class="time"><span id="cur">0:00</span><span id="dur">--:--</span></div>
@@ -91,16 +93,18 @@ p{margin:0 0 14px}
 </div>
 <p id="msg" role="status"></p>
 </section>
-<audio id="a" preload="metadata" src="audio/kawa_to_touge.m4a"></audio>
-<h2>川と峠をめぐる、南相木村の旅</h2>
+<audio id="a" preload="metadata" src="audio/1_kawa_to_touge.m4a"></audio>
+<h2>一本の川と<wbr>四方の峠</h2>
 <p>東西に細長い南相木村を、一本の川、南相木川が流れています。集落は川に沿って並び、まわりの山には、北相木へ、川上へ、上州へと越える道がありました。川と峠から、村の姿をたどります。</p>
-<h2>南相木村をAIラジオ番組で</h2>
-<p>南相木村の魅力を、約20分のラジオ番組でじっくりご紹介します。谷のいちばん奥、標高1,532mに、真っ白な石で覆われた南相木ダムがあります。白い石は石灰岩で、もとは遠い南の海のサンゴ礁だったといわれています。山の村に、なぜ海の石があるのでしょう。</p>
+<h2>一本の川が結ぶ、<wbr>南相木村の<wbr>歴史と絶景</h2>
+<p>縄文の人びとが暮らし、武田信玄に仕えた相木市兵衛が寺を開いた谷。その流れに沿って、伝説の残る「おみかの滝」や、冬に氷の泡が浮かぶ立岩湖が続きます。川がつなぐ、村の歴史と景色のお話です。</p>
+<h2>標高1500mに<wbr>そびえる<wbr>3億年前の<wbr>サンゴ礁</h2>
+<p>谷のいちばん奥、標高1,532mに、真っ白な石で覆われた南相木ダムがあります。白い石は石灰岩で、もとは遠い南の海のサンゴ礁だったといわれています。山の村に、なぜ海の石があるのでしょう。約19分で、じっくりお聞きください。</p>
 <p>途中でやめても、同じスマホなら、番組ごとに続きから聞けます。</p>
-<p class="note">二つの番組の音声は、村についての資料をもとに、AI（Gemini Notebook）が作ったものです。読み方や内容に誤りが含まれることがあります。お出かけの前には、道路や施設の最新の情報をお確かめください。南相木ダムへの道は、12月上旬から4月中旬まで通行止めです。</p>
+<p class="note">三つの番組の音声は、村についての資料をもとに、AI（Gemini Notebook）が作ったものです。読み方や内容に誤りが含まれることがあります。お出かけの前には、道路や施設の最新の情報をお確かめください。南相木ダムへの道は、12月上旬から4月中旬まで通行止めです。</p>
 </main>
 <script>
-const $=i=>document.getElementById(i),a=$('a'),E=[{s:'audio/kawa_to_touge.m4a',t:'川と峠をめぐる、南相木村の旅',k:'minamiaiki_radio_kawa'},{s:'audio/radio.mp3',t:'南相木村をAIラジオ番組で',k:'minamiaiki_radio_pos'}];let ep=E[0];
+const $=i=>document.getElementById(i),a=$('a'),E=[{s:'audio/1_kawa_to_touge.m4a',t:'一本の川と四方の峠',k:'minamiaiki_radio_1_kawa_to_touge'},{s:'audio/2_rekishi_to_zekkei.m4a',t:'一本の川が結ぶ、南相木村の歴史と絶景',k:'minamiaiki_radio_2_rekishi_to_zekkei'},{s:'audio/3_sangosho.m4a',t:'標高1500mにそびえる3億年前のサンゴ礁',k:'minamiaiki_radio_3_sangosho'}];let ep=E[0];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const save=v=>{try{localStorage.setItem(ep.k,v)}catch(e){}};
 let sleep=0,restored=false,last=0;
