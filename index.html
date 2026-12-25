@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>南相木村AIラジオ</title>
-<meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」「標高1500mにそびえる3億年前のサンゴ礁」の三つの番組から選べます。">
+<meta name="description" content="長野県・南相木村を耳で楽しむラジオです。「南相木川をたどる、谷の暮らしと太古の海」「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」の三つの番組から選べます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="南相木村AIラジオ">
-<meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」「標高1500mにそびえる3億年前のサンゴ礁」の三つの番組から選べます。">
+<meta property="og:description" content="長野県・南相木村を耳で楽しむラジオです。「南相木川をたどる、谷の暮らしと太古の海」「一本の川と四方の峠」「一本の川が結ぶ、南相木村の歴史と絶景」の三つの番組から選べます。">
 <meta property="og:url" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/">
 <meta property="og:image" content="https://yoshi0213saku-spec.github.io/minamiaiki_radio/images/ogp.png">
 <meta property="og:locale" content="ja_JP">
@@ -89,9 +89,9 @@ p{margin:0 0 14px}
 <main>
 <section class="radio" aria-label="ラジオの再生">
 <fieldset class="pick"><legend>番組をえらぶ</legend>
-<label><input type="radio" name="ep" value="0" checked><b>一本の川と<wbr>四方の峠</b><small>約5分</small></label>
-<label><input type="radio" name="ep" value="1"><b>一本の川が結ぶ、<wbr>南相木村の<wbr>歴史と絶景</b><small>約5分</small></label>
-<label><input type="radio" name="ep" value="2"><b>標高1500mに<wbr>そびえる<wbr>3億年前の<wbr>サンゴ礁</b><small>約19分</small></label>
+<label><input type="radio" name="ep" value="0" checked><b>南相木川をたどる、<wbr>谷の暮らしと<wbr>太古の海</b><small>約6分</small></label>
+<label><input type="radio" name="ep" value="1"><b>一本の川と<wbr>四方の峠</b><small>約5分</small></label>
+<label><input type="radio" name="ep" value="2"><b>一本の川が結ぶ、<wbr>南相木村の<wbr>歴史と絶景</b><small>約5分</small></label>
 </fieldset>
 <div class="dial"><div id="ticks"></div><div id="needle"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
 <div class="time"><span id="cur">0:00</span><span id="dur">--:--</span></div>
@@ -111,24 +111,24 @@ p{margin:0 0 14px}
 <video id="mv" hidden controls playsinline preload="none" poster="minamiminoumi.jpg" src="minamiminoumi.mp4" aria-label="動画「山奥に現れる太古の南の海」"></video>
 <p>南相木ダムの白い石のお話です。音が出ます。動画の中の「日本一高い」は、ダムのある標高のことです。</p>
 </section>
-<audio id="a" preload="metadata" src="audio/1_kawa_to_touge.m4a"></audio>
+<audio id="a" preload="metadata" src="audio/tani_to_taiko_no_umi.m4a"></audio>
+<h2>南相木川をたどる、<wbr>谷の暮らしと<wbr>太古の海</h2>
+<p>谷底を流れる南相木川に沿って、人びとは暮らしを重ねてきました。その川をさかのぼった谷の奥には、遠い南の海のサンゴ礁だったといわれる、白い石のダムがあります。川をたどりながら、村の暮らしと太古の海に出会うお話です。</p>
 <h2>一本の川と<wbr>四方の峠</h2>
 <p>東西に細長い南相木村を、一本の川、南相木川が流れています。集落は川に沿って並び、まわりの山には、北相木へ、川上へ、上州へと越える道がありました。川と峠から、村の姿をたどります。</p>
 <h2>一本の川が結ぶ、<wbr>南相木村の<wbr>歴史と絶景</h2>
 <p>縄文の人びとが暮らし、武田信玄に仕えた相木市兵衛が寺を開いた谷。その流れに沿って、伝説の残る「おみかの滝」や、冬に氷の泡が浮かぶ立岩湖が続きます。川がつなぐ、村の歴史と景色のお話です。</p>
-<h2>標高1500mに<wbr>そびえる<wbr>3億年前の<wbr>サンゴ礁</h2>
-<p>谷のいちばん奥、標高1,532mに、真っ白な石で覆われた南相木ダムがあります。白い石は石灰岩で、もとは遠い南の海のサンゴ礁だったといわれています。山の村に、なぜ海の石があるのでしょう。約19分で、じっくりお聞きください。</p>
 <p>ラジオは途中でやめても、同じスマホなら、番組ごとに続きから聞けます。</p>
 <p class="note">三つの番組の音声と動画は、村についての資料をもとに、AI（Gemini Notebook）が作ったものです。読み方や内容に誤りが含まれることがあります。お出かけの前には、道路や施設の最新の情報をお確かめください。南相木ダムへの道は、12月上旬から4月中旬まで通行止めです。</p>
 </main>
 <script>
-const $=i=>document.getElementById(i),a=$('a'),E=[{s:'audio/1_kawa_to_touge.m4a',t:'一本の川と四方の峠',k:'minamiaiki_radio_1_kawa_to_touge'},{s:'audio/2_rekishi_to_zekkei.m4a',t:'一本の川が結ぶ、南相木村の歴史と絶景',k:'minamiaiki_radio_2_rekishi_to_zekkei'},{s:'audio/3_sangosho.m4a',t:'標高1500mにそびえる3億年前のサンゴ礁',k:'minamiaiki_radio_3_sangosho'}];let ep=E[0];
+const $=i=>document.getElementById(i),a=$('a'),E=[{s:'audio/tani_to_taiko_no_umi.m4a',t:'南相木川をたどる、谷の暮らしと太古の海',k:'minamiaiki_radio_tani_to_taiko_no_umi'},{s:'audio/1_kawa_to_touge.m4a',t:'一本の川と四方の峠',k:'minamiaiki_radio_1_kawa_to_touge'},{s:'audio/2_rekishi_to_zekkei.m4a',t:'一本の川が結ぶ、南相木村の歴史と絶景',k:'minamiaiki_radio_2_rekishi_to_zekkei'}];let ep=E[0];
 const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const save=v=>{try{localStorage.setItem(ep.k,v)}catch(e){}};
 let sleep=0,restored=false,last=0;
 function draw(){const d=a.duration||0,p=d?a.currentTime/d:0;$('needle').style.left='calc(16px + (100% - 32px)*'+p+')';$('seek').value=p*1000;$('cur').textContent=f(a.currentTime);$('seek').setAttribute('aria-valuetext',f(a.currentTime))}
 function ready(){const d=a.duration;if(!isFinite(d)||!d)return;$('dur').textContent=f(d);
- const m=d/60,big=m<=6?1:m<=16?3:m<=30?5:10,sm=m<=16?.5:1;let h='';
+ const m=d/60,big=m<=8?1:m<=16?3:m<=30?5:10,sm=m<=16?.5:1;let h='';
  for(let t=0;t<=m+1e-6;t+=sm){const l=t%big===0;h+='<i class="'+(l?'l':'')+'" style="left:'+t/m*100+'%"></i>';if(l&&t>0&&t/m<.95)h+='<b style="left:'+t/m*100+'%">'+t+'分</b>'}
  $('ticks').innerHTML=h;
  if(!restored){restored=true;let s=0;try{s=+localStorage.getItem(ep.k)||0}catch(e){}if(s>5&&s<d-10){a.currentTime=s;$('msg').textContent='前回の続き（'+f(s)+'）から聞けます'}}draw()}
