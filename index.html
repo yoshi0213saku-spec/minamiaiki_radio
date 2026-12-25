@@ -53,7 +53,19 @@ select option{color:#000;background:#fff}
 h2{word-break:keep-all;overflow-wrap:anywhere;font-size:23px;line-height:1.5;margin:40px 0 8px}
 p{margin:0 0 14px}
 .note{border-top:1px solid #c3d2cb;margin-top:36px;padding-top:16px;font-size:16px;color:#43564f}
-.movie video{display:block;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto 14px;border-radius:14px;background:var(--deep)}
+.movie{margin-top:20px}
+.movie p{font-size:16px;line-height:1.7;margin:10px 0 0}
+.movie video{width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:var(--deep)}
+.movie video:not([hidden]){display:block}
+#mvb{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--pine);border-radius:16px;padding:10px;line-height:1.45}
+#mvb[hidden]{display:none}
+#mvb:focus-visible{outline-color:var(--needle)}
+#mvb .th{position:relative;display:block;height:128px}
+#mvb img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:9px}
+#mvb svg{position:absolute;width:46px;height:46px;left:50%;top:50%;transform:translate(-50%,-50%)}
+#mvb small{display:block;font-size:15px;color:#43564f}
+#mvb b{display:block;font-size:20px;word-break:keep-all;overflow-wrap:anywhere}
+#mvb .go{display:inline-block;margin-top:8px;background:var(--pine);color:#fff;border-radius:999px;padding:5px 18px;font-size:16px}
 .pick{border:0;margin:0 0 12px;padding:0}
 .pick legend{padding:0;margin-bottom:4px;font-size:15px;line-height:1.5;color:var(--mist)}
 .pick label{display:grid;grid-template-columns:24px 1fr auto;gap:0 10px;align-items:center;border:2px solid #4d756e;border-radius:12px;padding:7px 10px;margin-bottom:6px;cursor:pointer;line-height:1.35}
@@ -94,6 +106,11 @@ p{margin:0 0 14px}
 </div>
 <p id="msg" role="status"></p>
 </section>
+<section class="movie" aria-label="動画">
+<button id="mvb" type="button"><span class="th"><img src="minamiminoumi.jpg" alt="" width="720" height="1280"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#143430" opacity=".85"/><path d="M9.5 7v10l8-5z" fill="#fff"/></svg></span><span><small>動画　約1分半</small><b>山奥に現れる<wbr>太古の南の海</b><span class="go">動画を見る</span></span></button>
+<video id="mv" hidden controls playsinline preload="none" poster="minamiminoumi.jpg" src="minamiminoumi.mp4" aria-label="動画「山奥に現れる太古の南の海」"></video>
+<p>南相木ダムの白い石のお話です。音が出ます。動画の中の「日本一高い」は、ダムのある標高のことです。</p>
+</section>
 <audio id="a" preload="metadata" src="audio/1_kawa_to_touge.m4a"></audio>
 <h2>一本の川と<wbr>四方の峠</h2>
 <p>東西に細長い南相木村を、一本の川、南相木川が流れています。集落は川に沿って並び、まわりの山には、北相木へ、川上へ、上州へと越える道がありました。川と峠から、村の姿をたどります。</p>
@@ -101,11 +118,6 @@ p{margin:0 0 14px}
 <p>縄文の人びとが暮らし、武田信玄に仕えた相木市兵衛が寺を開いた谷。その流れに沿って、伝説の残る「おみかの滝」や、冬に氷の泡が浮かぶ立岩湖が続きます。川がつなぐ、村の歴史と景色のお話です。</p>
 <h2>標高1500mに<wbr>そびえる<wbr>3億年前の<wbr>サンゴ礁</h2>
 <p>谷のいちばん奥、標高1,532mに、真っ白な石で覆われた南相木ダムがあります。白い石は石灰岩で、もとは遠い南の海のサンゴ礁だったといわれています。山の村に、なぜ海の石があるのでしょう。約19分で、じっくりお聞きください。</p>
-<section class="movie">
-<h2>動画　山奥に現れる<wbr>太古の南の海</h2>
-<p>南相木ダムの白い石のお話を、約1分半の動画にしました。音が出ます。動画の中の「日本一高い」は、ダムのある標高のことです。</p>
-<video id="mv" controls playsinline preload="none" poster="minamiminoumi.jpg" src="minamiminoumi.mp4" aria-label="動画「山奥に現れる太古の南の海」"></video>
-</section>
 <p>ラジオは途中でやめても、同じスマホなら、番組ごとに続きから聞けます。</p>
 <p class="note">三つの番組の音声と動画は、村についての資料をもとに、AI（Gemini Notebook）が作ったものです。読み方や内容に誤りが含まれることがあります。お出かけの前には、道路や施設の最新の情報をお確かめください。南相木ダムへの道は、12月上旬から4月中旬まで通行止めです。</p>
 </main>
@@ -136,6 +148,7 @@ $('timer').onchange=e=>{clearTimeout(sleep);const n=+e.target.value;$('msg').tex
 const ms='mediaSession' in navigator,meta=()=>{if(ms)navigator.mediaSession.metadata=new MediaMetadata({title:ep.t,artist:'南相木村AIラジオ',artwork:[{src:'images/icon.png',sizes:'512x512',type:'image/png'}]})};
 const pick=n=>{if(ep===E[n])return;const on=!a.paused;if(a.currentTime>0&&!a.ended)save(a.currentTime);a.pause();ep=E[n];restored=false;last=0;$('msg').textContent='';$('ticks').innerHTML='';$('dur').textContent='--:--';a.src=ep.s;a.playbackRate=a.defaultPlaybackRate=+$('rate').value;draw();meta();if(on)a.play().catch(()=>{})};
 document.querySelectorAll('[name=ep]').forEach(x=>{x.checked=x.value==='0';x.onchange=()=>pick(+x.value)});
+$('mvb').onclick=()=>{$('mvb').hidden=true;$('mv').hidden=false;$('mv').focus();$('mv').play().catch(()=>{})};
 $('mv').addEventListener('play',()=>a.pause());a.addEventListener('play',()=>$('mv').pause());
 meta();if(ms){for(const [k,h] of [['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',()=>go(-10)],['seekforward',()=>go(30)]])try{navigator.mediaSession.setActionHandler(k,h)}catch(e){}}
 </script>
